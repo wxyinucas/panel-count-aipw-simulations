@@ -1,50 +1,66 @@
-# Panel-count simulation code
+# Panel Count AIPW Simulations
 
-This repository contains the simulation code used to study fixed-grid clustered
-panel-count estimators.  It includes data-generating mechanisms, AIPW estimators,
-the Wang comparison implementation, structural checks, Monte Carlo runners, and
-code that turns newly generated summaries into tables.
+Reproducible, data-free simulation code for augmented inverse probability
+weighted (AIPW) estimation in clustered panel-count studies, with Wang-method
+comparisons and publication-table rendering code.
 
-No empirical data or precomputed simulation output is distributed here.  In
-particular, this repository contains no raw or processed study data, result
-records, reports, summaries, tables, figures, or frozen evidence from earlier
-runs.  The committed JSON files contain only design parameters, fixed seeds,
-method roles, and acceptance rules.  Run-time evidence and authorizations are
+This repository contains the simulation component of a methodological study of
+fixed-grid clustered panel-count estimators. It is intentionally separated from
+all empirical analyses and their data.
+
+## What is included
+
+- Data-generating mechanisms for clustered panel-count outcomes and observation
+  processes.
+- AIPW estimators, comparator estimators, and structural validation checks.
+- A Wang benchmark implementation and paired same-data comparison workflow.
+- Staged Monte Carlo runners for preflight, smoke, calibration, and production
+  studies.
+- Renderers that turn newly generated summaries into publication tables.
+- Public design templates, fixed seeds, acceptance rules, and synthetic tests.
+
+## What is not included
+
+No empirical data or precomputed simulation output is distributed here. The
+repository contains no raw or processed study data, result records, reports,
+summaries, generated tables or figures, or frozen evidence from earlier runs.
+
+The committed JSON files contain design parameters, seeds, method roles, and
+acceptance rules only. Run-time configurations, evidence, and outputs are
 created locally during a fresh reproduction and remain under the ignored
 `results/` directory.
 
-## Layout
+## Quick start
 
-```text
-config/publication_v1/   public design and stage templates
-scripts/                 reproduction and release-audit commands
-src/panel_count_sim/     simulation, estimation, validation, and reporting code
-tests/                   synthetic, data-independent tests
-```
-
-The reporting modules accept summaries produced by this repository.  They do not
-ship any input summary or generated table/figure.
-
-## Environment
-
-Python 3.14 and [uv](https://docs.astral.sh/uv/) are required.
+The project requires Python 3.14 and
+[`uv`](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
+git clone https://github.com/wxyinucas/panel-count-aipw-simulations.git
+cd panel-count-aipw-simulations
 uv sync --frozen
 ```
 
-The lockfile fixes the public simulation environment.  Numerical results can
-still differ slightly across operating systems, processor architectures, or
-linear-algebra libraries; fixed seeds support statistical reproduction, not a
-cross-platform byte-identity claim.
-
-## Tests
-
-The public tests use synthetic inputs only:
+Run the data-independent test suite:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 uv run python -m unittest discover -s tests
 ```
+
+Preview the built-in scenarios and run one in-memory synthetic smoke check:
+
+```bash
+uv run panel-count-sim --list
+uv run panel-count-sim \
+  --scenario s1_fixed_common \
+  --master-seed 2026 \
+  --replication 0 \
+  --fit configured
+```
+
+The smoke command writes its JSON summary to standard output and does not use
+external data. It checks installation and execution; it is not publication
+evidence.
 
 ## Reproduce the publication simulations
 
@@ -60,27 +76,78 @@ Run the full sequence with a bounded number of workers:
 scripts/reproduce_publication.sh --workers 4
 ```
 
-The command reconstructs all prerequisite checks before running the four
-publication-facing simulation bundles.  It writes to a new directory below
-`results/`, refuses to overwrite an existing run, records run-local provenance,
-and stops on the first failed prerequisite.  A full run is computationally
-substantial.
+The entry point reconstructs all prerequisites within the new run and executes
+four workflows in sequence:
+
+1. the Model-II anchor study;
+2. the external-design extension;
+3. the Model-I, variance, and frailty companion study; and
+4. the paired Wang-method comparison.
+
+Each workflow progresses through its configured validation and Monte Carlo
+stages. A full run includes production stages with 1,000 replications and is
+computationally substantial. One legacy anchor calibration is a prespecified
+expected failure: the runner verifies that failure as regression evidence and
+then continues. Any unexpected failure stops the run.
+
+By default, artifacts are written to a new timestamped directory below
+`results/reproduction/publication_v1/`. This includes logs, run-local
+configuration, publication summaries, and a final reproduction manifest. The
+script refuses to overwrite an existing run.
+
+Fixed seeds support statistical reproduction, not a claim of byte-identical
+results across operating systems, processor architectures, or linear-algebra
+libraries.
+
+## Configuration model
+
+The files under `config/publication_v1/` are public design and stage templates.
+They do not point to earlier outputs. During reproduction, the runner copies
+these templates into the ignored run directory and adds references to
+prerequisites generated earlier in that same run. The committed templates are
+never modified.
+
+See [`config/publication_v1/README.md`](config/publication_v1/README.md) for the
+configuration contract.
+
+## Repository layout
+
+```text
+config/publication_v1/
+  anchor/                 Model-II anchor design and stages
+  extension/              external-design extension templates
+  companion/              Model-I, variance, and frailty templates
+  wang/                   Wang comparison templates
+scripts/                  reproduction and public-release audit commands
+src/panel_count_sim/
+  estimators/             AIPW and comparator estimators
+  simulation/             Monte Carlo protocols and runners
+  validation/             structural and provenance checks
+  benchmarks/             Wang benchmark implementation
+  reporting/              summary and table renderers
+tests/                    synthetic, data-independent tests
+```
+
+Reporting modules accept summaries generated by this repository; no input
+summary or generated table or figure is committed.
 
 ## Data and output policy
 
-Keep empirical datasets and generated artifacts outside Git.  The supplied `.gitignore`
-blocks common data formats together with `data/`, `results/`, `output/`, reports,
-logs, caches, archives, PDFs, and images.  Before publishing a change, run:
+Keep empirical datasets and generated artifacts outside Git. The supplied
+`.gitignore` blocks common data formats together with data, results, output,
+reports, logs, caches, archives, PDFs, and images.
+
+Before publishing a change, run:
 
 ```bash
 scripts/audit_public_release.sh
 ```
 
-The audit checks both tracked paths and Git history for prohibited content,
-personal absolute paths, result fingerprints, and common secret patterns.  A
-passing automated audit does not replace a final human review of README, config,
-and test changes.
+The audit checks tracked paths and the complete Git history for prohibited
+content, personal absolute paths, result fingerprints, and common credential
+patterns. `.gitignore` is not the security boundary: a passing audit still
+requires human review of README, configuration, and test changes.
 
 ## License
 
-The code is available under the MIT License.  See `LICENSE`.
+Released under the [MIT License](LICENSE).

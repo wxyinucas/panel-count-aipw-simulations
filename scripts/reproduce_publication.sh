@@ -664,7 +664,6 @@ import sys
 from pathlib import Path
 
 import numpy
-import pandas
 import scipy
 
 project_root, release_root, anchor, extension, companion, wang = map(
@@ -736,7 +735,6 @@ manifest = {
         "python": sys.version,
         "platform": platform.platform(),
         "numpy": numpy.__version__,
-        "pandas": pandas.__version__,
         "scipy": scipy.__version__,
     },
     "studies": {},
