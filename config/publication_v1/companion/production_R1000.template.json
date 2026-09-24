@@ -1,0 +1,47 @@
+{
+  "acceptance": {
+    "baseline_gate_scope": "six positive frozen scheduled times; no interpolation",
+    "baseline_maximum_absolute_grid_bias": 0.15,
+    "baseline_maximum_grid_rmse": 0.4,
+    "blocking_cells": [
+      "M1-BC",
+      "M1-P",
+      "M1-Q",
+      "NI-BC-VAR",
+      "NI-P-VAR",
+      "NI-Q-VAR",
+      "CF-BC",
+      "CF-Q"
+    ],
+    "blocking_variance_variant": "projected_full_stack",
+    "descriptive_variance_variant": "unprofiled_theta_score",
+    "maximum_absolute_bias_to_mcsd": 0.25,
+    "maximum_coverage": 0.98,
+    "maximum_se_to_mcsd": 1.2,
+    "minimum_coverage": 0.9,
+    "minimum_se_to_mcsd": 0.8,
+    "minimum_successful_replications": 990,
+    "parameters": [
+      "beta",
+      "gamma"
+    ],
+    "variance_comparator_policy": "unprofiled theta-score rows are always reported but never block production",
+    "wald_multiplier": 1.959963984540054
+  },
+  "automatic_follow_on_run": false,
+  "failure_policy": "Every attempted replication and every prespecified row is retained. A failed row restricts the corresponding claim and is never deleted or hidden.",
+  "master_seed": 20270704,
+  "maximum_cpu_fraction": 0.8,
+  "progress_every": 100,
+  "replications_per_scenario": 1000,
+  "reporting_watch": {
+    "cell": "M1-BC",
+    "coverage_threshold": 0.92,
+    "parameter": "beta",
+    "policy": "Coverage below 0.92 is reported as finite-sample undercoverage even if the broad formal production gate passes; it never permits deletion, retuning, or rerunning."
+  },
+  "rerun_policy": "One authorized production run only. No parameter retuning, seed replacement, threshold relaxation, or outcome-dependent rerun is permitted.",
+  "schema_version": "aipw-v2-run-authorization-1",
+  "stage": "production",
+  "workers": 6
+}

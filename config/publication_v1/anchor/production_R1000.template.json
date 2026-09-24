@@ -1,0 +1,118 @@
+{
+  "acceptance": {
+    "blocking_rows": [
+      {
+        "cell": "M2-BC",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "M2-P",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "M2-Q",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "M2-BC",
+        "method": "IPW-only"
+      },
+      {
+        "cell": "M2-P",
+        "method": "IPW-only"
+      }
+    ],
+    "complete_pair_policy": "descriptive only",
+    "coverage_mcse_is_reported": true,
+    "failure_policy": "retain the production run unchanged regardless of scientific gates; do not retune or reuse its seed",
+    "intersection_rule": "all ten AIPW-II/IPW formal parameter rows and the prespecified AIPW-II BW negative-control gate must pass",
+    "maximum_absolute_bias_to_mcsd": 0.25,
+    "maximum_coverage": 0.98,
+    "maximum_se_to_mcsd": 1.2,
+    "minimum_coverage": 0.9,
+    "minimum_se_to_mcsd": 0.8,
+    "minimum_successful_replications": 990,
+    "negative_control": {
+      "cell": "M2-BW",
+      "claim_limit": "at least one prespecified regression coordinate must fail; no claim that both beta and gamma fail",
+      "coverage_is_descriptive": true,
+      "method": "AIPW-II",
+      "minimum_maximum_absolute_bias_to_mcsd": 0.25
+    },
+    "or_policy": "retain every OR-only row as descriptive because its local identification and non-iid sandwich are not established",
+    "oracle_policy": "retain every oracle row as a nonblocking benchmark diagnostic",
+    "parameters": [
+      "beta",
+      "gamma"
+    ],
+    "wald_multiplier": 1.959963984540054
+  },
+  "current_required": {
+    "automatic_follow_on_run": false,
+    "cells": [
+      "M2-BC",
+      "M2-P",
+      "M2-Q",
+      "M2-BW"
+    ],
+    "dataset_tasks": 4000,
+    "design_equivalence": "same verified v11 DGM, estimator, six-point grid, solver, cells, methods, and v12 scientific roles",
+    "excluded_prior_master_seeds": [
+      20261227,
+      20261228,
+      20261229,
+      20270109
+    ],
+    "master_seed": 20270110,
+    "method_fits": 20000,
+    "methods": [
+      "AIPW-II",
+      "IPW-only",
+      "outcome-regression-only",
+      "complete-pair",
+      "full-data-oracle"
+    ],
+    "parallelism": {
+      "maximum_logical_cpu_fraction": 0.8,
+      "numeric_threads_per_worker": 1,
+      "progress_every": 50,
+      "requested_workers": 8
+    },
+    "replications_per_cell": 1000,
+    "resume_policy": "atomic task files; only matching running/interrupted state may resume; completed outputs never overwrite",
+    "role_matrix": {
+      "AIPW-II": {
+        "BC": "blocking_formal",
+        "BW": "blocking_negative_control",
+        "P": "blocking_formal",
+        "Q": "blocking_formal"
+      },
+      "IPW-only": {
+        "BC": "blocking_formal",
+        "BW": "descriptive_wrong_branch",
+        "P": "blocking_formal",
+        "Q": "descriptive_wrong_branch"
+      },
+      "complete-pair": {
+        "BC": "descriptive",
+        "BW": "descriptive",
+        "P": "descriptive",
+        "Q": "descriptive"
+      },
+      "full-data-oracle": {
+        "BC": "nonblocking_formal_benchmark",
+        "BW": "nonblocking_formal_benchmark",
+        "P": "nonblocking_formal_benchmark",
+        "Q": "nonblocking_formal_benchmark"
+      },
+      "outcome-regression-only": {
+        "BC": "descriptive_unverified_identification",
+        "BW": "descriptive_wrong_branch",
+        "P": "descriptive_wrong_branch",
+        "Q": "descriptive_unverified_identification"
+      }
+    }
+  },
+  "production_version": "aipw_v13_publication_R1000",
+  "schema_version": "aipw-production-ledger-1"
+}

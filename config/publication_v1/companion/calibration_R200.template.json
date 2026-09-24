@@ -1,0 +1,40 @@
+{
+  "acceptance": {
+    "baseline_gate_scope": "six positive frozen scheduled times; no interpolation",
+    "baseline_maximum_absolute_grid_bias": 0.15,
+    "baseline_maximum_grid_rmse": 0.4,
+    "blocking_cells": [
+      "M1-BC",
+      "M1-P",
+      "M1-Q",
+      "NI-BC-VAR",
+      "NI-P-VAR",
+      "NI-Q-VAR",
+      "CF-BC",
+      "CF-Q"
+    ],
+    "blocking_variance_variant": "projected_full_stack",
+    "descriptive_variance_variant": "unprofiled_theta_score",
+    "maximum_absolute_bias_to_mcsd": 0.25,
+    "maximum_coverage": 0.98,
+    "maximum_se_to_mcsd": 1.2,
+    "minimum_coverage": 0.9,
+    "minimum_se_to_mcsd": 0.8,
+    "minimum_successful_replications": 198,
+    "parameters": [
+      "beta",
+      "gamma"
+    ],
+    "variance_comparator_policy": "unprofiled theta-score rows are always reported but never block calibration",
+    "wald_multiplier": 1.959963984540054
+  },
+  "automatic_follow_on_run": false,
+  "failure_policy": "Every attempted replication remains in the record. Python-level dataset or estimator exceptions become failed records and never disappear from denominators.",
+  "master_seed": 20270703,
+  "maximum_cpu_fraction": 0.8,
+  "progress_every": 25,
+  "replications_per_scenario": 200,
+  "schema_version": "aipw-v2-run-authorization-1",
+  "stage": "calibration",
+  "workers": 6
+}

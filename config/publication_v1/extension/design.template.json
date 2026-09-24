@@ -1,0 +1,274 @@
+{
+  "base_protocol": {},
+  "calibration_R200": {
+    "master_seed": 20270213,
+    "maximum_absolute_bias_to_mcsd": 0.25,
+    "maximum_ase_to_mcsd": 1.2,
+    "maximum_coverage": 0.98,
+    "minimum_ase_to_mcsd": 0.8,
+    "minimum_coverage": 0.9,
+    "minimum_successful_replications": 198,
+    "negative_control_rule": "N100-BW AIPW-II must fail in at least one coordinate with absolute bias divided by MCSD at least 0.25",
+    "replications_per_scenario": 200,
+    "simulation_authorized": false,
+    "status": "pending_researcher_authorization",
+    "workers": 8
+  },
+  "design_principles": {
+    "common_grid": "reuse the exact six-point randomized-once-then-frozen v13 grid",
+    "dropout": "none",
+    "full_anchor_observed": true,
+    "full_later_eligibility": true,
+    "model": "Model II only",
+    "new_raw_bundle": "every authorized stage writes a separate append-only artifact bundle",
+    "terminal_event": "none"
+  },
+  "preflight": {
+    "batch_assignment": "round_robin",
+    "clusters_per_batch": 200,
+    "joint_positivity_gate": {
+      "maximum_fifth_percentile": 0.12,
+      "minimum_fifth_percentile": 0.08,
+      "minimum_true_pair_probability": 0.05
+    },
+    "master_seed": 20270211,
+    "n_batches": 8,
+    "rank_and_truth_score_gates": "inherit exact v11 thresholds",
+    "status": "authorized_structural_diagnostic_not_run",
+    "workers": 8
+  },
+  "production_R1000": {
+    "automatic_follow_on_run": false,
+    "candidate_master_seed": 20270214,
+    "replications_per_scenario": 1000,
+    "simulation_authorized": false,
+    "status": "pending_preflight_smoke_calibration_and_researcher_authorization",
+    "workers": 8
+  },
+  "protocol_version": "aipw_external_design_v1",
+  "reporting": {
+    "machine_readable_bias_scale": 1.0,
+    "main_tables": [
+      "center-count trend",
+      "P-branch joint-positivity method comparison",
+      "iid versus center-dependent covariates"
+    ],
+    "paper_bias_header": "100 x Bias",
+    "standard_error_header": "MCSD (ASE)",
+    "supplementary_axes": [
+      "cluster size m=10",
+      "cluster heterogeneity delta=0.60",
+      "nonlinear cumulative baseline mu0(t)=0.4t+t^2/15"
+    ]
+  },
+  "scenarios": [
+    {
+      "correctness": "BC",
+      "family": "center_count",
+      "methods": [
+        "AIPW-II",
+        "IPW-only"
+      ],
+      "overrides": {
+        "n_clusters": 100
+      },
+      "paper_location": "main_table_1",
+      "preflight": "reuse_v11_population_design",
+      "scenario_id": "N100-BC"
+    },
+    {
+      "correctness": "P",
+      "family": "center_count",
+      "methods": [
+        "AIPW-II",
+        "IPW-only"
+      ],
+      "overrides": {
+        "n_clusters": 100
+      },
+      "paper_location": "main_table_1",
+      "preflight": "reuse_v11_population_design",
+      "scenario_id": "N100-P"
+    },
+    {
+      "correctness": "Q",
+      "family": "center_count",
+      "methods": [
+        "AIPW-II"
+      ],
+      "overrides": {
+        "n_clusters": 100
+      },
+      "paper_location": "main_table_1",
+      "preflight": "reuse_v11_population_design",
+      "scenario_id": "N100-Q"
+    },
+    {
+      "correctness": "BW",
+      "family": "center_count",
+      "methods": [
+        "AIPW-II"
+      ],
+      "overrides": {
+        "n_clusters": 100
+      },
+      "paper_location": "main_table_1",
+      "preflight": "reuse_v11_population_design",
+      "scenario_id": "N100-BW"
+    },
+    {
+      "correctness": "P",
+      "family": "joint_positivity",
+      "methods": [
+        "AIPW-II",
+        "IPW-only",
+        "complete-pair"
+      ],
+      "overrides": {
+        "propensity_intercept": 0.2
+      },
+      "paper_location": "main_table_2",
+      "preflight": "required",
+      "scenario_id": "POS-P"
+    },
+    {
+      "correctness": "BC",
+      "family": "non_iid_centers",
+      "methods": [
+        "AIPW-II",
+        "full-data-oracle"
+      ],
+      "overrides": {
+        "center_covariate_logit_slope": 1.0986122886681098,
+        "center_score_mode": "linear_centers",
+        "n_center_strata": 5
+      },
+      "paper_location": "main_table_3",
+      "preflight": "required",
+      "scenario_id": "NI-BC"
+    },
+    {
+      "correctness": "P",
+      "family": "non_iid_centers",
+      "methods": [
+        "AIPW-II",
+        "full-data-oracle"
+      ],
+      "overrides": {
+        "center_covariate_logit_slope": 1.0986122886681098,
+        "center_score_mode": "linear_centers",
+        "n_center_strata": 5
+      },
+      "paper_location": "main_table_3",
+      "preflight": "required",
+      "scenario_id": "NI-P"
+    },
+    {
+      "correctness": "Q",
+      "family": "non_iid_centers",
+      "methods": [
+        "AIPW-II",
+        "full-data-oracle"
+      ],
+      "overrides": {
+        "center_covariate_logit_slope": 1.0986122886681098,
+        "center_score_mode": "linear_centers",
+        "n_center_strata": 5
+      },
+      "paper_location": "main_table_3",
+      "preflight": "required",
+      "scenario_id": "NI-Q"
+    },
+    {
+      "correctness": "BC",
+      "family": "cluster_size",
+      "methods": [
+        "AIPW-II"
+      ],
+      "overrides": {
+        "cluster_size": 10
+      },
+      "paper_location": "supplement",
+      "preflight": "required",
+      "scenario_id": "M10-BC"
+    },
+    {
+      "correctness": "Q",
+      "family": "cluster_size",
+      "methods": [
+        "AIPW-II"
+      ],
+      "overrides": {
+        "cluster_size": 10
+      },
+      "paper_location": "supplement",
+      "preflight": "required",
+      "scenario_id": "M10-Q"
+    },
+    {
+      "correctness": "BC",
+      "family": "baseline_heterogeneity",
+      "methods": [
+        "AIPW-II"
+      ],
+      "overrides": {
+        "cluster_heterogeneity": 0.6
+      },
+      "paper_location": "supplement",
+      "preflight": "required",
+      "scenario_id": "HET-BC"
+    },
+    {
+      "correctness": "Q",
+      "family": "baseline_heterogeneity",
+      "methods": [
+        "AIPW-II"
+      ],
+      "overrides": {
+        "cluster_heterogeneity": 0.6
+      },
+      "paper_location": "supplement",
+      "preflight": "required",
+      "scenario_id": "HET-Q"
+    },
+    {
+      "correctness": "BC",
+      "family": "nonlinear_cumulative_baseline",
+      "methods": [
+        "AIPW-II"
+      ],
+      "overrides": {
+        "baseline_quadratic_coefficient": 0.06666666666666667,
+        "baseline_rate": 0.4,
+        "baseline_shape": "linear_quadratic"
+      },
+      "paper_location": "supplement",
+      "preflight": "required",
+      "scenario_id": "NLB-BC"
+    },
+    {
+      "correctness": "Q",
+      "family": "nonlinear_cumulative_baseline",
+      "methods": [
+        "AIPW-II"
+      ],
+      "overrides": {
+        "baseline_quadratic_coefficient": 0.06666666666666667,
+        "baseline_rate": 0.4,
+        "baseline_shape": "linear_quadratic"
+      },
+      "paper_location": "supplement",
+      "preflight": "required",
+      "scenario_id": "NLB-Q"
+    }
+  ],
+  "schema_version": "aipw-extension-protocol-1",
+  "smoke_R2": {
+    "master_seed": 20270212,
+    "replications_per_scenario": 2,
+    "simulation_authorized": false,
+    "status": "pending_researcher_authorization",
+    "workers": 8
+  },
+  "status": "design_frozen_execution_not_authorized"
+}

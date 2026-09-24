@@ -1,0 +1,72 @@
+{
+  "acceptance": {
+    "blocking_rows": [
+      {
+        "cell": "N100-BC",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "N100-P",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "N100-Q",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "N100-BC",
+        "method": "IPW-only"
+      },
+      {
+        "cell": "N100-P",
+        "method": "IPW-only"
+      },
+      {
+        "cell": "POS-P",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "POS-P",
+        "method": "IPW-only"
+      },
+      {
+        "cell": "NI-BC",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "NI-P",
+        "method": "AIPW-II"
+      },
+      {
+        "cell": "NI-Q",
+        "method": "AIPW-II"
+      }
+    ],
+    "maximum_absolute_bias_to_mcsd": 0.25,
+    "maximum_coverage": 0.98,
+    "maximum_se_to_mcsd": 1.2,
+    "minimum_coverage": 0.9,
+    "minimum_se_to_mcsd": 0.8,
+    "minimum_successful_replications": 990,
+    "negative_control": {
+      "cell": "N100-BW",
+      "method": "AIPW-II",
+      "minimum_maximum_absolute_bias_to_mcsd": 0.25
+    },
+    "parameters": [
+      "beta",
+      "gamma"
+    ],
+    "supplement_policy": "Every prespecified row is reported. A failed sensitivity row restricts the corresponding robustness claim but is never deleted or hidden.",
+    "wald_multiplier": 1.959963984540054
+  },
+  "authorization_snapshot_required": true,
+  "automatic_follow_on_run": false,
+  "master_seed": 20270214,
+  "maximum_cpu_fraction": 0.8,
+  "progress_every": 500,
+  "replications_per_scenario": 1000,
+  "schema_version": "aipw-extension-run-ledger-1",
+  "stage": "production",
+  "workers": 8
+}

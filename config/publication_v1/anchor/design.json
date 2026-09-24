@@ -1,0 +1,251 @@
+{
+  "analysis": {
+    "core_cells": [
+      {
+        "cell": "M2-BC",
+        "correctness": "BC",
+        "purpose": "reference calibration and efficiency"
+      },
+      {
+        "cell": "M2-P",
+        "correctness": "P",
+        "purpose": "propensity-correct branch"
+      },
+      {
+        "cell": "M2-Q",
+        "correctness": "Q",
+        "purpose": "outcome-correct branch"
+      },
+      {
+        "cell": "M2-BW",
+        "correctness": "BW",
+        "purpose": "negative control expected to fail"
+      }
+    ],
+    "history_dependent_sensitivity": {
+      "blocking": false,
+      "cell": "M2-history-misspecified",
+      "correctness": "Q",
+      "role": "supplementary descriptive sensitivity; last-observed-count attendance invalidates the current Q-branch outcome regression",
+      "theory_status": "descriptive_misspecification_not_Q_branch"
+    },
+    "inferential_scope": {
+      "AIPW-II": {
+        "BC": "formal",
+        "BW": "descriptive_failure",
+        "P": "formal",
+        "Q": "formal"
+      },
+      "IPW-only": {
+        "BC": "formal",
+        "BW": "descriptive",
+        "P": "formal",
+        "Q": "descriptive"
+      },
+      "complete-pair": {
+        "BC": "descriptive",
+        "BW": "descriptive",
+        "P": "descriptive",
+        "Q": "descriptive"
+      },
+      "full-data-oracle": {
+        "BC": "formal_benchmark",
+        "BW": "formal_benchmark",
+        "P": "formal_benchmark",
+        "Q": "formal_benchmark"
+      },
+      "outcome-regression-only": {
+        "BC": "formal",
+        "BW": "descriptive",
+        "P": "descriptive",
+        "Q": "formal"
+      }
+    },
+    "methods": [
+      "AIPW-II",
+      "IPW-only",
+      "outcome-regression-only",
+      "complete-pair",
+      "full-data-oracle"
+    ],
+    "projected_centering_diagnostic": {
+      "center_covariate_logit_slope": 1.0986122886681098,
+      "correctness": "BC",
+      "model": "common_baseline",
+      "n_center_strata": 3,
+      "role": "supplementary non-iid projected-centering check"
+    }
+  },
+  "attendance": {
+    "anchor_excess_cap": 3.0,
+    "anchor_positive_log_odds": -0.8,
+    "conditional_law": "independent Bernoulli across subjects given previsit history",
+    "factorial_sharing_rule": "the additive-signed capped anchor count is used unchanged in Q and BW; its conditionally centered version is used unchanged in P and BW",
+    "history_last_observed_count_cap": 6.0,
+    "history_last_observed_count_log_odds": -0.25,
+    "history_previous_attendance_log_odds": 0.8,
+    "intercept": 1.15,
+    "joint_pair_probability_model": "direct saturated joint logistic over visit and pair anchor-positive count",
+    "misspecified_probability_floor": 0.15,
+    "misspecified_probability_span": 0.75,
+    "omitted_W_log_odds": 0.0,
+    "omitted_X_log_odds": 0.0,
+    "omitted_anchor_excess_log_odds": 0.0,
+    "omitted_capped_anchor_log_odds": 0.0,
+    "omitted_high_anchor_log_odds": 0.0,
+    "omitted_signed_capped_anchor_log_odds": 2.0,
+    "visit_index_log_odds": -0.25,
+    "working_propensity_basis": "visit by pair anchor-positive count with three states"
+  },
+  "center_design": {
+    "core_center_strata": 1,
+    "core_covariate_logit_slope": 0.0,
+    "model_ii_multiplier": "1 + delta * u_k with equally spaced u_k in [-1,1]",
+    "projected_centering_odds_ratio": 3.0
+  },
+  "common_grid": {
+    "administrative_endpoint": 6.0,
+    "generator": "one draw from Uniform(j+0.2,j+0.8) for j=0,...,4; administrative endpoint fixed at 6",
+    "generator_seed": 20261201,
+    "interpretation": "randomized once before all outcome and attendance draws, then frozen for every cell and replication",
+    "minimum_spacing": 0.633722,
+    "shared_across_cells_and_replications": true,
+    "times": [
+      0.599986,
+      1.233708,
+      2.433133,
+      3.41199,
+      4.573851,
+      6.0
+    ]
+  },
+  "dgm": {
+    "anchor_count_cap": 3,
+    "baseline_rate": 0.8,
+    "beta": 0.35,
+    "gamma": 0.3364722366212129,
+    "model_ii_cluster_heterogeneity": 0.35,
+    "outcome_increment_family": "Poisson",
+    "subject_frailty_variance": 0.0,
+    "wrong_outcome_anchor_threshold": 2,
+    "wrong_outcome_feature": "additive_signed_residualized_capped_anchor_count",
+    "wrong_outcome_history_strength": 0.8,
+    "wrong_outcome_modulation": "marginal increment multiplied by one plus kappa times the conditionally centered capped anchor count"
+  },
+  "execution": {
+    "calibration_R200": {
+      "acceptance_gates_status": "not_yet_frozen",
+      "authorized": false,
+      "automatic_transition_from_smoke": false,
+      "master_seed": 20261229,
+      "replications": 200
+    },
+    "matched_preflight": {
+      "batch_assignment": "round_robin",
+      "clusters_per_batch": 200,
+      "confirmation_master_seed": 20261227,
+      "descriptive_nonblocking_cells": [
+        "M2-history-misspecified"
+      ],
+      "development_evidence_seed": 20261226,
+      "finite_difference_relative_step": 0.00002,
+      "include_projected_centering_diagnostic": true,
+      "master_seed": 20261227,
+      "maximum_correct_conditional_regression_structural_l2": 1E-10,
+      "maximum_correct_pair_propensity_structural_rmse": 1E-10,
+      "maximum_nuisance_condition_number": 100000000.0,
+      "maximum_nuisance_score_infinity_norm": 1E-7,
+      "maximum_profiled_condition_number": 1000000.0,
+      "maximum_singular_value_mcse_ratio": 0.5,
+      "minimum_nuisance_singular_value": 0.001,
+      "minimum_profiled_singular_value": 0.001,
+      "minimum_working_probability": 0.02,
+      "minimum_wrong_conditional_regression_relative_l2": 0.25,
+      "minimum_wrong_conditional_regression_structural_l2": 0.02,
+      "minimum_wrong_conditional_signal_l2": 0.03,
+      "minimum_wrong_pair_propensity_structural_rmse": 0.02,
+      "misspecification_strength_diagnostics": {
+        "conditional_pair_regression_L2_error": "required",
+        "gate_thresholds": "structural projection thresholds frozen before the development run; fitted nuisance errors are descriptive only",
+        "pair_propensity_probability_error": "required"
+      },
+      "n_batches": 8,
+      "negative_control_standardized_minimum": 2.0,
+      "projected_centering_standardized_limit": 3.0,
+      "required_cells": [
+        "M2-BC",
+        "M2-P",
+        "M2-Q",
+        "M2-BW"
+      ],
+      "stage": "confirmation",
+      "status": "pending_not_run",
+      "truth_score_standardized_limit": 3.0,
+      "unconstrained_theta_standardized_limit": 3.0
+    },
+    "production_path_smoke": {
+      "all_other_methods_input": "observed_data",
+      "master_seed": 20261228,
+      "oracle_input": "full_data",
+      "replications": 2,
+      "required_cells": [
+        "M2-BC",
+        "M2-P",
+        "M2-Q",
+        "M2-BW"
+      ],
+      "required_methods": [
+        "AIPW-II",
+        "IPW-only",
+        "outcome-regression-only",
+        "complete-pair",
+        "full-data-oracle"
+      ],
+      "status": "pending_not_run"
+    }
+  },
+  "failure_definitions": {
+    "boundary_hit": "any fitted coefficient within 1e-6 times max(1, bound) of its applicable lower or upper optimizer bound",
+    "failed_replication": "any required method in a core cell fails successful_fit, boundary_hit is true, or nonfinite_output is true",
+    "nonfinite_output": "any theta estimate, standard error, covariance entry, score norm, or Jacobian condition number is NaN or infinite",
+    "pair_unit": "pairs and visits are correlated within center; only centers are independent units",
+    "successful_fit": "solver converged; normalized score infinity norm at most score_tolerance; full fitted Jacobian square, full rank, finite, and within condition limit; required working probabilities inside the frozen positivity bounds; theta estimate, covariance, and standard errors finite"
+  },
+  "paper_focus": "Model II",
+  "protocol_version": "aipw_v11_core_confirmation_history_descriptive",
+  "provenance": {
+    "config_hash_rule": "SHA-256 of the exact UTF-8 JSON file bytes, reported at runtime and never embedded recursively in this file",
+    "implementation_hash_rule": "runtime report records versioned hashes for DGM, estimator, comparator, and runner source",
+    "outputs_are_append_only": true
+  },
+  "sample_design": {
+    "baseline_shape": "linear",
+    "cluster_size": 5,
+    "dropout": "none",
+    "full_anchor_observed": true,
+    "full_later_eligibility": true,
+    "n_clusters": 200
+  },
+  "schema_version": "aipw-production-protocol-5",
+  "solver": {
+    "beta_bound": 5.0,
+    "full_jacobian_relative_step": 0.00002,
+    "gamma_bound": 3.0,
+    "initial_beta": 0.0,
+    "initial_gamma": 0.0,
+    "jacobian_condition_limit": 10000000000.0,
+    "max_function_evaluations": 2000,
+    "maximum_covariate_absolute_value": 5.0,
+    "minimum_working_probability": 0.001,
+    "nuisance_bound": 20.0,
+    "optimizer_f_tolerance": 1E-11,
+    "optimizer_g_tolerance": 1E-11,
+    "optimizer_jacobian_scheme": "3-point",
+    "optimizer_parameter_scaling": "jac",
+    "optimizer_x_tolerance": 1E-11,
+    "propensity_coefficient_bound": 8.0,
+    "root_selection_rule": "single bounded least-squares solve with no multistart; AIPW starts from recorded theta and nuisance rules; IPW starts from converged AIPW theta and propensity block; OR analytically profiles its visit-specific linear outcome nuisance and uses the recorded fixed theta start; complete-pair and oracle start from converged AIPW theta",
+    "score_tolerance": 1E-7
+  },
+  "status": "design_frozen_execution_not_authorized"
+}

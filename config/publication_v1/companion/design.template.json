@@ -1,0 +1,221 @@
+{
+  "base_protocol": {},
+  "baseline_success_gate": {
+    "grid_absolute_tolerance": 1E-10,
+    "minimum_denominator_per_subject": 0.05,
+    "monotonicity_tolerance": 1E-12,
+    "required_checks": [
+      "baseline exists",
+      "all baseline arrays are finite and have frozen-grid shape",
+      "reported grid equals frozen grid",
+      "running-maximum values are nonnegative and nondecreasing",
+      "each denominator divided by total subjects exceeds the frozen floor"
+    ],
+    "scope": "AIPW-I fixed-grid baseline in every replication"
+  },
+  "calibration_R200": {
+    "candidate_master_seed": 20270703,
+    "replications_per_scenario": 200,
+    "simulation_authorized": false,
+    "status": "pending_smoke_and_researcher_authorization"
+  },
+  "evidence_mode": "clean_reproduction",
+  "extension_protocol": {},
+  "migration_rule": "combine immutable versioned summaries at reporting time; never merge or rewrite raw records",
+  "new_scenarios": [
+    {
+      "correctness": "BC",
+      "family": "model_i_validation",
+      "methods": [
+        "AIPW-I"
+      ],
+      "model": "common_baseline",
+      "overrides": {
+        "cluster_heterogeneity": 0.0
+      },
+      "paper_location": "supplement",
+      "parent": "core",
+      "preflight": "required",
+      "scenario_id": "M1-BC",
+      "variance_variants": [
+        "projected_full_stack"
+      ]
+    },
+    {
+      "correctness": "P",
+      "family": "model_i_validation",
+      "methods": [
+        "AIPW-I"
+      ],
+      "model": "common_baseline",
+      "overrides": {
+        "cluster_heterogeneity": 0.0,
+        "outcome_history_strength": 0.82
+      },
+      "paper_location": "supplement",
+      "parent": "core",
+      "preflight": "required",
+      "scenario_id": "M1-P",
+      "variance_variants": [
+        "projected_full_stack"
+      ]
+    },
+    {
+      "correctness": "Q",
+      "family": "model_i_validation",
+      "methods": [
+        "AIPW-I"
+      ],
+      "model": "common_baseline",
+      "overrides": {
+        "cluster_heterogeneity": 0.0
+      },
+      "paper_location": "supplement",
+      "parent": "core",
+      "preflight": "required",
+      "scenario_id": "M1-Q",
+      "variance_variants": [
+        "projected_full_stack"
+      ]
+    },
+    {
+      "correctness": "BC",
+      "family": "variance_construction",
+      "methods": [
+        "AIPW-II"
+      ],
+      "model": "cluster_specific_baseline",
+      "overrides": {},
+      "paper_location": "supplement",
+      "parent": "extension:NI-BC",
+      "preflight": "reuse_extension_preflight",
+      "scenario_id": "NI-BC-VAR",
+      "variance_variants": [
+        "projected_full_stack",
+        "unprofiled_theta_score"
+      ]
+    },
+    {
+      "correctness": "P",
+      "family": "variance_construction",
+      "methods": [
+        "AIPW-II"
+      ],
+      "model": "cluster_specific_baseline",
+      "overrides": {},
+      "paper_location": "supplement",
+      "parent": "extension:NI-P",
+      "preflight": "reuse_extension_preflight",
+      "scenario_id": "NI-P-VAR",
+      "variance_variants": [
+        "projected_full_stack",
+        "unprofiled_theta_score"
+      ]
+    },
+    {
+      "correctness": "Q",
+      "family": "variance_construction",
+      "methods": [
+        "AIPW-II"
+      ],
+      "model": "cluster_specific_baseline",
+      "overrides": {},
+      "paper_location": "supplement",
+      "parent": "extension:NI-Q",
+      "preflight": "reuse_extension_preflight",
+      "scenario_id": "NI-Q-VAR",
+      "variance_variants": [
+        "projected_full_stack",
+        "unprofiled_theta_score"
+      ]
+    },
+    {
+      "correctness": "BC",
+      "family": "shared_center_frailty",
+      "methods": [
+        "AIPW-II"
+      ],
+      "model": "cluster_specific_baseline",
+      "overrides": {
+        "center_frailty_variance": 0.5
+      },
+      "paper_location": "supplement",
+      "parent": "core",
+      "preflight": "required",
+      "scenario_id": "CF-BC",
+      "variance_variants": [
+        "projected_full_stack"
+      ]
+    },
+    {
+      "correctness": "Q",
+      "family": "shared_center_frailty",
+      "methods": [
+        "AIPW-II"
+      ],
+      "model": "cluster_specific_baseline",
+      "overrides": {
+        "center_frailty_variance": 0.5
+      },
+      "paper_location": "supplement",
+      "parent": "core",
+      "preflight": "required",
+      "scenario_id": "CF-Q",
+      "variance_variants": [
+        "projected_full_stack"
+      ]
+    }
+  ],
+  "preflight": {
+    "batch_assignment": "round_robin",
+    "clusters_per_batch": 200,
+    "gates": "inherit exact v11 truth-root, nuisance-rank, profiled-rank, working-positivity, and nuisance-strength thresholds",
+    "master_seed": 20270706,
+    "n_batches": 8,
+    "required_cells": [
+      "M1-BC",
+      "M1-P",
+      "M1-Q",
+      "CF-BC",
+      "CF-Q"
+    ],
+    "reused_cells": [
+      "NI-BC-VAR",
+      "NI-P-VAR",
+      "NI-Q-VAR"
+    ],
+    "reused_variance_evidence": {},
+    "status": "authorized_structural_diagnostic_not_run",
+    "workers": 6
+  },
+  "production_R1000": {
+    "candidate_master_seed": 20270704,
+    "replications_per_scenario": 1000,
+    "simulation_authorized": false,
+    "status": "pending_calibration_and_researcher_authorization"
+  },
+  "protocol_version": "aipw_v2_unified_candidate_2",
+  "reporting": {
+    "model_i_baseline_metrics": [
+      "mean absolute grid-point bias",
+      "maximum absolute grid-point bias",
+      "mean grid-point RMSE",
+      "maximum grid-point RMSE"
+    ],
+    "next_version_main_registry": [
+      "immutable v13 anchor",
+      "immutable external-design extension",
+      "new version-2 scenarios"
+    ],
+    "optional_pos_q_included": false,
+    "variance_comparator_label": "naive unprofiled theta-score sandwich"
+  },
+  "schema_version": "aipw-unified-protocol-2",
+  "smoke_R2": {
+    "candidate_master_seed": 20270702,
+    "replications_per_scenario": 2,
+    "simulation_authorized": false,
+    "status": "pending_preflight_and_researcher_authorization"
+  },
+  "status": "design_candidate_simulation_not_authorized"
+}

@@ -1,0 +1,36 @@
+[project]
+name = "panel-count-simulation"
+version = "0.2.0"
+description = "Reproducible simulations for clustered panel-count estimators"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+dependencies = [
+    "numpy>=2.5.1",
+    "scipy>=1.16",
+]
+
+[project.scripts]
+panel-count-sim = "panel_count_sim.cli:main"
+aipw-preflight = "panel_count_sim.validation.aipw_preflight:main"
+aipw-smoke = "panel_count_sim.simulation.aipw_smoke:main"
+aipw-production-smoke = "panel_count_sim.simulation.aipw_production_smoke:main"
+aipw-performance = "panel_count_sim.simulation.aipw_performance:main"
+aipw-calibration = "panel_count_sim.simulation.aipw_calibration:main"
+aipw-production = "panel_count_sim.simulation.aipw_calibration:main"
+aipw-tables = "panel_count_sim.reporting.aipw_tables:main"
+aipw-extension-preflight = "panel_count_sim.validation.aipw_extension_preflight:main"
+aipw-extension-run = "panel_count_sim.simulation.aipw_extension_run:main"
+aipw-extension-summary = "panel_count_sim.reporting.aipw_extension_summary:main"
+aipw-extension-tables = "panel_count_sim.reporting.aipw_extension_tables:main"
+aipw-v2-preflight = "panel_count_sim.validation.aipw_v2_preflight:main"
+aipw-v2-run = "panel_count_sim.simulation.aipw_v2_run:main"
+wang-2024-study = "panel_count_sim.benchmarks.wang_2024.study:main"
+wang-2024-same-data = "panel_count_sim.benchmarks.wang_2024.same_data_study:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/panel_count_sim"]

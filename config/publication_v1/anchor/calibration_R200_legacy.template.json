@@ -1,0 +1,57 @@
+{
+  "acceptance": {
+    "coverage_mcse_is_reported": true,
+    "failure_policy": "retain a failed run unchanged; do not lower gates or reuse the seed; diagnose before creating a new version",
+    "formal_scopes": [
+      "formal",
+      "formal_benchmark"
+    ],
+    "intersection_rule": "every formal method-cell-parameter row and the prespecified AIPW-II BW negative-control gate must pass",
+    "maximum_absolute_bias_to_mcsd": 0.25,
+    "maximum_coverage": 0.98,
+    "maximum_se_to_mcsd": 1.2,
+    "minimum_coverage": 0.9,
+    "minimum_se_to_mcsd": 0.8,
+    "minimum_successful_replications": 198,
+    "negative_control": {
+      "cell": "M2-BW",
+      "coverage_is_descriptive": true,
+      "method": "AIPW-II",
+      "minimum_maximum_absolute_bias_to_mcsd": 0.25
+    },
+    "parameters": [
+      "beta",
+      "gamma"
+    ],
+    "wald_multiplier": 1.959963984540054,
+    "wrong_branch_policy": "IPW-only Q/BW, outcome-regression-only P/BW, and all complete-pair results are descriptive and cannot block calibration"
+  },
+  "current_required": {
+    "automatic_transition_to_production": false,
+    "cells": [
+      "M2-BC",
+      "M2-P",
+      "M2-Q",
+      "M2-BW"
+    ],
+    "dataset_tasks": 800,
+    "master_seed": 20261229,
+    "method_fits": 4000,
+    "methods": [
+      "AIPW-II",
+      "IPW-only",
+      "outcome-regression-only",
+      "complete-pair",
+      "full-data-oracle"
+    ],
+    "parallelism": {
+      "maximum_logical_cpu_fraction": 0.8,
+      "numeric_threads_per_worker": 1,
+      "progress_every": 10,
+      "requested_workers": 8
+    },
+    "replications_per_cell": 200,
+    "resume_policy": "atomic task files; only matching running/interrupted state may resume; completed outputs never overwrite"
+  },
+  "schema_version": "aipw-calibration-ledger-1"
+}

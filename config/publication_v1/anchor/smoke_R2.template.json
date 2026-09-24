@@ -1,0 +1,20 @@
+{
+  "current_required": {
+    "cells": [
+      "M2-BC",
+      "M2-P",
+      "M2-Q",
+      "M2-BW"
+    ],
+    "methods": [
+      "AIPW-II",
+      "IPW-only",
+      "outcome-regression-only",
+      "complete-pair",
+      "full-data-oracle"
+    ],
+    "replications_per_cell": 2,
+    "task_count": 40
+  },
+  "schema_version": "aipw-public-smoke-template-1"
+}

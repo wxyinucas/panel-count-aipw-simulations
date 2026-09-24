@@ -1,0 +1,16 @@
+{
+  "immutability": {
+    "all_prespecified_rows_are_retained": true,
+    "base_protocol_is_not_modified": true,
+    "failed_rows_restrict_claims_and_are_never_hidden": true,
+    "no_post_result_gate_or_dgm_tuning": true
+  },
+  "interpretation": "The wrapper adds only the independently seeded production stage; cells, estimators, inferential scope, and acceptance gates are inherited verbatim from the hash-pinned base protocol.",
+  "production_stage": {
+    "master_seed": 20270816,
+    "purpose": "Publication-scale paired AIPW-II versus Wang-II operating characteristics",
+    "replications": 1000
+  },
+  "schema_version": "wang-2024-same-data-production-protocol-1",
+  "status": "frozen_before_production"
+}

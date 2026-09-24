@@ -1,0 +1,11 @@
+{
+  "automatic_follow_on_run": false,
+  "master_seed": 20270702,
+  "maximum_cpu_fraction": 0.8,
+  "progress_every": 4,
+  "purpose": "production-path confirmation after exact Model-I vectorization; not new operating-characteristic evidence",
+  "replications_per_scenario": 2,
+  "schema_version": "aipw-v2-run-authorization-1",
+  "stage": "smoke",
+  "workers": 6
+}

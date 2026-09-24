@@ -1,0 +1,114 @@
+{
+  "acceptance_gates": {
+    "maximum_aipw_theta_error": 0.12,
+    "maximum_condition_number": 100000000.0,
+    "maximum_wang_calibration_beta_error": 0.12,
+    "minimum_working_probability": 0.02
+  },
+  "cells": [
+    {
+      "attendance_role": "noninformative",
+      "cell": "W24-CAL-NONINFORMATIVE",
+      "correctness": "BC",
+      "design": {
+        "anchor_count_cap": 3,
+        "baseline_rate": 0.8,
+        "beta": 0.35,
+        "cluster_heterogeneity": 0.35,
+        "cluster_size": 5,
+        "design_version": "wang_same_data_v1_calibration",
+        "gamma": 0.3364722366212129,
+        "grid": [
+          0.599986,
+          1.233708,
+          2.433133,
+          3.41199,
+          4.573851,
+          6.0
+        ],
+        "n_clusters": 400,
+        "omitted_additive_log_odds": 0.0,
+        "omitted_anchor_excess_log_odds": 0.0,
+        "omitted_capped_anchor_log_odds": 0.0,
+        "omitted_high_anchor_log_odds": 0.0,
+        "omitted_multiplicative_log_odds": 0.0,
+        "omitted_signed_capped_anchor_log_odds": 0.0,
+        "outcome_history_strength": 0.8,
+        "outcome_misspecification_feature": "additive_signed_residualized_capped_anchor_count",
+        "propensity_anchor_log_odds": 0.0,
+        "propensity_intercept": 1.15,
+        "propensity_time_log_odds": 0.0
+      }
+    },
+    {
+      "attendance_role": "informative",
+      "cell": "W24-P-INFORMATIVE",
+      "correctness": "P",
+      "design": {
+        "anchor_count_cap": 3,
+        "baseline_rate": 0.8,
+        "beta": 0.35,
+        "cluster_heterogeneity": 0.35,
+        "cluster_size": 5,
+        "design_version": "wang_same_data_v1_propensity_branch",
+        "gamma": 0.3364722366212129,
+        "grid": [
+          0.599986,
+          1.233708,
+          2.433133,
+          3.41199,
+          4.573851,
+          6.0
+        ],
+        "n_clusters": 400,
+        "omitted_additive_log_odds": 0.0,
+        "omitted_anchor_excess_log_odds": 0.0,
+        "omitted_capped_anchor_log_odds": 0.0,
+        "omitted_high_anchor_log_odds": 0.0,
+        "omitted_multiplicative_log_odds": 0.0,
+        "omitted_signed_capped_anchor_log_odds": 2.0,
+        "outcome_history_strength": 0.8,
+        "outcome_misspecification_feature": "additive_signed_residualized_capped_anchor_count",
+        "propensity_anchor_log_odds": -0.8,
+        "propensity_intercept": 1.15,
+        "propensity_time_log_odds": -0.25
+      }
+    },
+    {
+      "attendance_role": "informative",
+      "cell": "W24-Q-INFORMATIVE",
+      "correctness": "Q",
+      "design": {
+        "anchor_count_cap": 3,
+        "baseline_rate": 0.8,
+        "beta": 0.35,
+        "cluster_heterogeneity": 0.35,
+        "cluster_size": 5,
+        "design_version": "wang_same_data_v1_outcome_branch",
+        "gamma": 0.3364722366212129,
+        "grid": [
+          0.599986,
+          1.233708,
+          2.433133,
+          3.41199,
+          4.573851,
+          6.0
+        ],
+        "n_clusters": 400,
+        "omitted_additive_log_odds": 0.0,
+        "omitted_anchor_excess_log_odds": 0.0,
+        "omitted_capped_anchor_log_odds": 0.0,
+        "omitted_high_anchor_log_odds": 0.0,
+        "omitted_multiplicative_log_odds": 0.0,
+        "omitted_signed_capped_anchor_log_odds": 2.0,
+        "outcome_history_strength": 0.8,
+        "outcome_misspecification_feature": "additive_signed_residualized_capped_anchor_count",
+        "propensity_anchor_log_odds": -0.8,
+        "propensity_intercept": 1.15,
+        "propensity_time_log_odds": -0.25
+      }
+    }
+  ],
+  "master_seed": 20270813,
+  "schema_version": "wang-2024-same-data-preflight-1"
+}

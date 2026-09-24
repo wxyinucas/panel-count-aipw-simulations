@@ -1,0 +1,12 @@
+{
+  "master_seed": 20270816,
+  "replications": 1000,
+  "retention_policy": {
+    "all_prespecified_rows_reported": true,
+    "all_replications_retained": true,
+    "failed_sensitivity_rows_restrict_claims_but_are_not_deleted": true
+  },
+  "schema_version": "wang-2024-same-data-stage-1",
+  "stage": "production",
+  "workers": 8
+}

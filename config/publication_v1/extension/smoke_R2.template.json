@@ -1,0 +1,10 @@
+{
+  "automatic_follow_on_run": false,
+  "master_seed": 20270212,
+  "maximum_cpu_fraction": 0.8,
+  "progress_every": 4,
+  "replications_per_scenario": 2,
+  "schema_version": "aipw-extension-run-ledger-1",
+  "stage": "smoke",
+  "workers": 8
+}

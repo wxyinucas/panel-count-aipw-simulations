@@ -1,0 +1,7 @@
+{
+  "master_seed": 20270815,
+  "replications": 200,
+  "schema_version": "wang-2024-same-data-stage-1",
+  "stage": "calibration",
+  "workers": 8
+}
