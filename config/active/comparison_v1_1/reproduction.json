@@ -1,0 +1,163 @@
+{
+  "schema": "comparison-reproduction/1",
+  "rng": {
+    "algorithm": "PCG64",
+    "seed_sequence": "master_seed; spawn_key=(stage_code,design_code,n,replication_id,component_code)",
+    "master_seeds": {
+      "G1": 20271211,
+      "G2": 20271212,
+      "G3": 20271213,
+      "G2_bootstrap": 20271214,
+      "G3_bootstrap": 20271215
+    },
+    "stage_codes": {
+      "G1": 1,
+      "G2": 2,
+      "G3": 3
+    },
+    "design_codes": {
+      "D03": 3,
+      "D15": 15,
+      "D30": 30,
+      "D33": 33,
+      "D36": 36
+    },
+    "component_codes": {
+      "signs": 1,
+      "increments": 2,
+      "attendance_size": 3,
+      "attendance_identity": 4
+    }
+  },
+  "bootstrap": {
+    "schema": "paired-replication/1",
+    "stages": {
+      "G2": 20271214,
+      "G3": 20271215
+    },
+    "algorithm": "PCG64",
+    "spawn_key": [
+      "stage_code",
+      "design_code",
+      "n"
+    ],
+    "unit": "attempted replication ID; identical draws for all masks, methods, specs, coordinates and aliases",
+    "draws": 2000,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "quantile_method": "linear",
+    "sd_ddof": 1,
+    "minimum_distinct_ids": 2,
+    "invalid": "exclude per statistic; retain invalid count; never redraw",
+    "review_below_valid": 1980,
+    "direction": "100*(1-variance(candidate)/variance(reference))",
+    "spec_differences": "same ID intersection across both specifications; second minus first"
+  },
+  "failure_policy": {
+    "main_comparisons": [
+      "1B/B-M",
+      "1B/U-M",
+      "2/E0",
+      "2/E1",
+      "2/E2",
+      "2/E3",
+      "2/E4",
+      "3/H0/L0",
+      "3/H1/L0",
+      "3/H2/L0"
+    ],
+    "common_estimate_min": 198,
+    "formal_primary_inference_min": 198,
+    "systematic_separation_per_row": 3,
+    "separation_codes": [
+      "separation",
+      "logit_boundary"
+    ],
+    "estimate_failure_codes": [
+      "no_root",
+      "multiple_roots",
+      "boundary",
+      "probability_boundary",
+      "evaluation_limit",
+      "nonfinite",
+      "rank_deficient_stack",
+      "rank_deficient_logit",
+      "logit_nonconvergence",
+      "singular_regression",
+      "separation",
+      "logit_boundary"
+    ],
+    "inference_failure_codes": [
+      "invalid_covariance"
+    ],
+    "technical_or_unknown": "block_including_supplements_no_replacement",
+    "review": {
+      "mcse_multiplier": 4,
+      "avgse_mcsd": [
+        0.8,
+        1.2
+      ],
+      "coverage": [
+        0.9,
+        0.99
+      ]
+    },
+    "nominal_wald_and_wilson": 0.95,
+    "success_intersection": {
+      "2": [
+        "P",
+        "J"
+      ],
+      "3": [
+        "I",
+        "P",
+        "J"
+      ],
+      "1B": [
+        "I",
+        "IA",
+        "P",
+        "J"
+      ]
+    }
+  },
+  "prefix": 1000,
+  "study3_total_n800": 4000,
+  "counts_by_segment": {
+    "n200_prefix": [
+      5000,
+      7000,
+      40000,
+      32000
+    ],
+    "n800_prefix": [
+      5000,
+      7000,
+      52000,
+      38000
+    ],
+    "n800_suffix": [
+      9000,
+      9000,
+      54000,
+      54000
+    ]
+  },
+  "counts": [
+    19000,
+    23000,
+    146000,
+    124000
+  ],
+  "master_seed": 20271213,
+  "bootstrap_seed": 20271215,
+  "gates": {
+    "minimum_success_percent": 99,
+    "low_success": "retain every row and failure; restrict claims for the affected method or paired comparison",
+    "technical_errors_or_incomplete_inventory": "stop; block publication; no automatic restart",
+    "no_result_dependent_extension": true
+  },
+  "minimum_free_bytes": 2147483648
+}

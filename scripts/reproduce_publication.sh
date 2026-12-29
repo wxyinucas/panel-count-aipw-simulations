@@ -392,7 +392,9 @@ if ((dry_run)); then
   echo "  logical CPUs: $logical_cpus"
   echo "  workers:      anchor/extension/Wang=$workers_8, companion=$workers_6"
 else
-  mkdir -p "$log_dir" "$runtime_config_dir"
+  mkdir -p "$(dirname -- "$release_root")"
+  mkdir "$release_root"
+  mkdir "$log_dir" "$runtime_config_dir"
   {
     echo "started_utc=$timestamp"
     echo "logical_cpus=$logical_cpus"
@@ -644,7 +646,18 @@ run_step wang_production_R1000 \
   --stage-config "$wang_auth" --results-root "$wang_root"
 wang_output=$(wang_stage_output "$wang_root" production)
 
+comparison_root="$release_root/comparison_v1_1"
+run_step studies_1B_2_3 \
+  .venv/bin/python -m panel_count_sim.simulation.comparison.production.runner \
+  --workers "$workers_8" --run "$comparison_root"
+
+render_studies() {
+  run_step render_studies .venv/bin/python -m panel_count_sim.reporting.comparison_paper \
+    --release "$release_root" --output "$release_root/exhibits"
+}
+
 if ((dry_run)); then
+  render_studies
   echo
   echo "Dry run complete. No environment, simulation, or result file was created."
   exit 0
@@ -652,7 +665,7 @@ fi
 
 PYTHONPATH=src .venv/bin/python - "$project_root" "$release_root" \
   "$anchor_production" "$extension_production" "$companion_production" \
-  "$wang_output" <<'PY'
+  "$wang_output" "$comparison_root" <<'PY'
 from __future__ import annotations
 
 import hashlib
@@ -661,12 +674,13 @@ import platform
 import shutil
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 import numpy
 import scipy
 
-project_root, release_root, anchor, extension, companion, wang = map(
+project_root, release_root, anchor, extension, companion, wang, comparison = map(
     Path, sys.argv[1:]
 )
 project_root = project_root.resolve()
@@ -696,6 +710,11 @@ studies = {
         "report": wang / "report.json",
         "summary": wang / "summary.csv",
     },
+    "comparison_v1_1": {
+        "root": comparison,
+        "index": comparison / "index.json",
+        "preflight": comparison / "preflight.json",
+    },
 }
 
 
@@ -724,7 +743,7 @@ except (OSError, subprocess.CalledProcessError):
     git_commit = None
 
 manifest = {
-    "schema_version": "panel-count-publication-reproduction-1",
+    "schema_version": "panel-count-publication-reproduction-2",
     "status": "completed",
     "claim": (
         "Fixed seeds and frozen configurations support statistical reproduction; "
@@ -736,6 +755,7 @@ manifest = {
         "platform": platform.platform(),
         "numpy": numpy.__version__,
         "scipy": scipy.__version__,
+        "matplotlib": version("matplotlib"),
     },
     "studies": {},
 }
@@ -754,6 +774,8 @@ for name, files in studies.items():
 )
 PY
 
+render_studies
+
 {
   echo "completed_utc=$(date -u +%Y%m%dT%H%M%SZ)"
   echo "manifest=reproduction_manifest.json"
@@ -764,3 +786,4 @@ echo "Publication simulation reproduction completed."
 echo "Output:   $release_root"
 echo "Manifest: $release_root/reproduction_manifest.json"
 echo "Summaries: $release_root/publication_summaries"
+echo "Tables and figures: $release_root/exhibits"

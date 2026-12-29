@@ -1,8 +1,9 @@
-# Panel Count AIPW Simulations
+# Individual or pairwise weighting for clustered panel counts
 
-Reproducible, data-free simulation code for augmented inverse probability
-weighted (AIPW) estimation in clustered panel-count studies, with Wang-method
-comparisons and publication-table rendering code.
+Data-free simulation code for *Individual or Pairwise Weighting for Clustered
+Panel Counts with Missing Visits: Robustness and Efficiency*. The three
+studies separate the effect of requiring a partner from that of adding a
+conditional prediction to inverse probability weighting (IPW).
 
 This repository contains the simulation component of a methodological study of
 fixed-grid clustered panel-count estimators. It is intentionally separated from
@@ -41,7 +42,15 @@ cd panel-count-aipw-simulations
 uv sync --frozen
 ```
 
-Run the data-independent test suite:
+To check theory and scheduling without random sampling:
+
+```bash
+scripts/reproduce_publication.sh --dry-run
+uv run --frozen python -m panel_count_sim.simulation.comparison.production.runner --plan
+uv run --frozen python -m unittest tests.unit.test_comparison_g0 tests.unit.test_public_comparison
+```
+
+The full test suite also runs synthetic simulations:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 uv run python -m unittest discover -s tests
@@ -77,15 +86,17 @@ scripts/reproduce_publication.sh --workers 4
 ```
 
 The entry point reconstructs all prerequisites within the new run and executes
-four workflows in sequence:
+five workflows in sequence:
 
-1. the Model-II anchor study;
-2. the external-design extension;
-3. the Model-I, variance, and frailty companion study; and
-4. the paired Wang-method comparison.
+1. the repeated-visit Model-II anchor (Study 1A, 200 centers);
+2. its extension (including Study 1A, 100 centers);
+3. the Model-I, variance, and frailty companion study;
+4. the paired Wang-method comparison;
+5. the shared single-follow-up designs for Studies 1B, 2 and 3, followed by
+   rendering from these and the Study 1A summaries.
 
 Each workflow progresses through its configured validation and Monte Carlo
-stages. A full run includes production stages with 1,000 replications and is
+stages. A full run includes production stages with 1,000 or 4,000 replications and is
 computationally substantial. One legacy anchor calibration is a prespecified
 expected failure: the runner verifies that failure as regression evidence and
 then continues. Any unexpected failure stops the run.
@@ -94,6 +105,21 @@ By default, artifacts are written to a new timestamped directory below
 `results/reproduction/publication_v1/`. This includes logs, run-local
 configuration, publication summaries, and a final reproduction manifest. The
 script refuses to overwrite an existing run.
+
+The `exhibits/` subdirectory includes Tables 1–3, four additional
+single-follow-up tables (LaTeX), Figures 1 and S1 (PDF and PNG), a
+coefficient-level CSV and source checksums. Other repeated-visit and Wang
+summaries remain in `publication_summaries/`. To **render without refitting
+or resampling**, replace RUN_ID with your completed release and use a new output:
+
+```bash
+uv run --frozen python -m panel_count_sim.reporting.comparison_paper \
+  --release results/reproduction/publication_v1/RUN_ID --output output/rerender
+```
+
+Earlier four-workflow releases lack the new results. See the
+[comparison design](config/active/comparison_v1_1/README.md) for study reuse,
+paired uncertainty and the standalone comparison command.
 
 Fixed seeds support statistical reproduction, not a claim of byte-identical
 results across operating systems, processor architectures, or linear-algebra
@@ -113,6 +139,7 @@ configuration contract.
 ## Repository layout
 
 ```text
+config/active/comparison_v1_1/  single-follow-up design and reproduction budget
 config/publication_v1/
   anchor/                 Model-II anchor design and stages
   extension/              external-design extension templates
@@ -120,11 +147,12 @@ config/publication_v1/
   wang/                   Wang comparison templates
 scripts/                  reproduction and public-release audit commands
 src/panel_count_sim/
+  comparison/             finite-support theory, scores and fitted systems
   estimators/             AIPW and comparator estimators
   simulation/             Monte Carlo protocols and runners
   validation/             structural and provenance checks
   benchmarks/             Wang benchmark implementation
-  reporting/              summary and table renderers
+  reporting/              summary, table and figure renderers
 tests/                    synthetic, data-independent tests
 ```
 

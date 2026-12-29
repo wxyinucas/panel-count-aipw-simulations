@@ -1,0 +1,42 @@
+{
+  "schema": "panel-count-comparison/1.1",
+  "contract_sha256": "113573751c1bd86de1c034d26e9ed463f2ca2a98effa429706af18c6616b625a",
+  "stage": "G0_only",
+  "simulation_authorized": false,
+  "legacy": {"study": "1A", "action": "reference_only"},
+  "model": {
+    "beta": 1, "exp_gamma": 2, "baseline": 12, "spacing": 1,
+    "W": [1,0,0], "X": [0,1,0], "l": [1,0,-1], "w": [1,-1,0],
+    "center_types": [[-1,-1],[-1,1],[1,-1],[1,1]],
+    "p_by_V": [[1,2],[2,3]], "epsilon": 0.05
+  },
+  "designs": {
+    "D03": {"a": 0,   "delta": 3},
+    "D15": {"a": 1.5, "delta": 3},
+    "D30": {"a": 3,   "delta": 0},
+    "D33": {"a": 3,   "delta": 3},
+    "D36": {"a": 3,   "delta": 6}
+  },
+  "studies": {
+    "1B": {"design": "D33", "masks": ["B","U","C"], "methods": ["I","IA","P","J"], "specs_by_n": {"200":["M"],"800":["M","K"]}},
+    "2": {"cells": {"E0":["D03","L0"],"E1":["D15","L0"],"E2":["D33","L0"],"E3":["D33","L1"],"E4":["D33","L2"]}, "methods":["P","J"]},
+    "3": {"cells": {"H0":"D30","H1":"D33","H2":"D36"}, "specs":["L0","L2"], "methods":["I","P","J"]}
+  },
+  "planned_prefix_tail_end": {"G1":[2,2],"G2":[200,200],"G3":[1000,4000]},
+  "solver": {
+    "theta_bounds": [[-15,-2],[15,2]],
+    "theta_starts": [[0,0],[-2,0.4],[3,1.1],[1,-0.4]],
+    "initial_logit": 0, "initial_alpha": 0,
+    "logit_limit": 20, "alpha_limit": 40, "min_working_probability": 1e-8,
+    "boundary_tol": 1e-6, "dedup_tol": 1e-7, "optimizer_tol": 1e-13,
+    "sample_residual_tol": 1e-8, "rank_tol": 1e-11, "psd_tol": 1e-10,
+    "max_evaluations": 200, "selection": "single_distinct_interior_root"
+  },
+  "G0": {
+    "profile_probes": [[-0.5,-0.2],[0,0.4],[2,1.1]],
+    "derivative_step": 0.00001, "identity_tol": 1e-10,
+    "root_tol": 1e-8, "residual_tol": 1e-10, "profile_tol": 1e-6,
+    "min_singular": 0.0001, "max_condition": 1000000,
+    "covariance_tol": 1e-8, "centering_tol": 1e-8
+  }
+}

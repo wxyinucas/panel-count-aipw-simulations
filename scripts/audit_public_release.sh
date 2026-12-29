@@ -53,7 +53,7 @@ else
   failures=$((failures + 1))
 fi
 
-forbidden_reference='CHNS|real_data_application|panel_count_sim\.real_data|candidate_panel|\.sas7bdat|\.parquet'
+forbidden_reference='CHNS|NLSY|real_data_application|panel_count_sim\.real_data|candidate_panel|\.sas7bdat|\.parquet'
 reference_matches=$(git grep -nI -i -E "$forbidden_reference" -- . \
   ':!.gitignore' ':!scripts/audit_public_release.sh' || true)
 if [[ -n "$reference_matches" ]]; then
@@ -75,9 +75,15 @@ else
   echo "PASS: no personal absolute paths"
 fi
 
-fingerprints=$(git grep -nI -E '[0-9a-fA-F]{64}' -- . ':!uv.lock' || true)
+# The three anchored fields pin an input design, its specification and its
+# budget. Do not exempt entire files, any run receipt or any result digest.
+fingerprints=$({ git grep -nI -E '[0-9a-fA-F]{64}' -- . ':!uv.lock' || true
+                 git grep --cached -nI -E '[0-9a-fA-F]{64}' -- . ':!uv.lock' || true; } |
+  rg -v '^config/active/comparison_v1_1/design\.json:[0-9]+:  "contract_sha256": "[0-9a-f]{64}",$' |
+  rg -v '^src/panel_count_sim/comparison/registry\.py:[0-9]+:DESIGN_SHA256 = "[0-9a-f]{64}"$' |
+  rg -v '^src/panel_count_sim/simulation/comparison/production/protocol\.py:[0-9]+:BUDGET_SHA256 = "[0-9a-f]{64}"$' || true)
 if [[ -n "$fingerprints" ]]; then
-  echo "FAIL: committed 64-hex fingerprint outside uv.lock" >&2
+  echo "FAIL: unrecognized 64-hex fingerprint outside uv.lock" >&2
   printf '%s\n' "$fingerprints" >&2
   failures=$((failures + 1))
 else
